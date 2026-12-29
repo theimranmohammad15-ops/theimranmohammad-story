@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-serif: "Lora", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #080808;
+  --color-surface: #0e0e0e;
+  --color-surface-line: rgba(255, 255, 255, 0.08);
+  --color-ink: #f4f4f4;
+  --color-ink-body: #d0d0d0;
+  --color-ink-muted: #9a9a9a;
+  --color-ink-subtle: #787878;
+}
+
+@layer base {
+  html {
+    background-color: #080808;
+    color: #e5e5e5;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #080808;
+    color: #e5e5e5;
+    font-family: var(--font-serif);
+    overflow-x: clip;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  @media (min-width: 1024px) {
+    section[id] {
+      scroll-margin-top: 96px;
+    }
+  }
+}
+
+@keyframes skills-ticker {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.skills-ticker-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: skills-ticker 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-ticker-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
